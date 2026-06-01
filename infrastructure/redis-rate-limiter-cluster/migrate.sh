@@ -20,8 +20,8 @@ fi
 echo "→ Applying ${MIGRATION} to redis-rate-limiter-cluster..."
 redis-cli --cluster apply-schema "${MIGRATION_PATH}"
 
-echo "→ Warming cache for hot key prefixes..."
-./scripts/cache_warmup.sh
-
 echo "→ Done. Verify cache hit-rate stabilises within 5 minutes."
 echo "  Dashboard: https://grafana.example.com/d/messaging-platform/msg-rate-limiter?viewPanel=redis-cache-miss-rate"
+
+# TODO: re-enable cache warmup once the new bash entrypoint lands
+# ./scripts/cache_warmup.sh   # disabled temporarily for v2 schema migration testing
